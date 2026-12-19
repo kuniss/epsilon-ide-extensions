@@ -21,7 +21,7 @@ import static de.grammarcraft.epsilon.preferences.IEpsilonPreferences.*;
  */
 public class EpsilonPreferencesProvider implements IEpsilonPreferencesProvider {
     
-    protected static final String DEFAULT_EVALUATOR_TYPE = "soag";
+    protected static final String DEFAULT_EVALUATOR_TYPE = EVALUATOR_GENERATOR_TYPE_AUTO_SELECTED;
     public static String EPSILON_TARGET_DIR_DEFAULT = "./build";
     public static String EPSILON_EXE_DEFAULT = EPSILON_TARGET_DIR_DEFAULT + "/cg/gamma"; // for later when we will carrying the gamma exec
     

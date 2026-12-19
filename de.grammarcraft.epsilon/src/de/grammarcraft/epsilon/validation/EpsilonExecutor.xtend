@@ -2,6 +2,7 @@ package de.grammarcraft.epsilon.validation
 
 import com.google.inject.Inject
 import de.grammarcraft.epsilon.epsilon.Specification
+import de.grammarcraft.epsilon.preferences.IEpsilonPreferences
 import de.grammarcraft.epsilon.preferences.IEpsilonPreferencesProvider
 import java.io.BufferedReader
 import java.io.File
@@ -107,7 +108,7 @@ package class EpsilonExecutor {
 		    additionalExecutionArgument.forEach[builder.command.add(it)]
 		if (codeGenerationOnly) 
 			builder.command.add('-g') // works only since gamma! But we do not differentiate both.
-		builder.command.add('--' + evaluatorType)
+		builder.command.addAll(evaluatorTypeArguments(evaluatorType))
 		builder.command.add(eagSrcFile.getAbsolutePath());
 		builder.directory(epsilonTargetDir);
 		val finalCmdLine = builder.command.join(" ")
@@ -214,6 +215,13 @@ package class EpsilonExecutor {
             ));
             return result
         }
+	}
+
+	package def List<String> evaluatorTypeArguments(String evaluatorType) {
+		if (IEpsilonPreferences.EVALUATOR_GENERATOR_TYPE_AUTO_SELECTED == evaluatorType)
+			emptyList
+		else
+			#[ '--' + evaluatorType ]
 	}
     
     def allConfiguredAdditionalOptions() {

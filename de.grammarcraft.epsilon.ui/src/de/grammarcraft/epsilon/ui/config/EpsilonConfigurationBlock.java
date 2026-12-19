@@ -111,7 +111,8 @@ public class EpsilonConfigurationBlock extends OptionsConfigurationBlock {
     public static final String LABEL_GENERATOR_OPTION_SPACE_INSTEAD_NL = "Generated compiler uses &space instead of newline as separator (-s)";
     public static final String LABEL_EVALUATOR_GENERATOR_TYPE = "&Evaluator generator strategy";
 
-    private static final String[] EVALUATOR_GENERATOR_TYPES = {"soag", "sweep", "slag"};
+    private static final String[] EVALUATOR_GENERATOR_TYPES = {
+            "soag", "sweep", "slag", IEpsilonPreferences.EVALUATOR_GENERATOR_TYPE_AUTO_SELECTED};
 
     protected void createGeneralSectionItems(Composite composite) {
         addTextField(composite, LABEL_GENERATOR_PATH,

@@ -166,5 +166,24 @@ class EpsilonExecutorTest {
 		}
 	}
 
+	@Test
+	def void evaluatorGeneratorTypeDefaultsToAutoSelected() {
+		assertEquals("auto", new EpsilonPreferencesProvider().defaults().evaluatorGeneratorType)
+	}
+
+	@Test
+	def void autoSelectedEvaluatorAddsNoArgument() {
+		assertTrue(epsilonExecutor.evaluatorTypeArguments("auto").empty)
+	}
+
+	@Test
+	def void explicitEvaluatorTypesKeepTheirArguments() {
+		#['soag', 'sweep', 'slag'].forEach [ evaluatorType |
+			val arguments = epsilonExecutor.evaluatorTypeArguments(evaluatorType)
+			assertEquals(1, arguments.size)
+			assertEquals('--' + evaluatorType, arguments.head)
+		]
+	}
+
 
 }

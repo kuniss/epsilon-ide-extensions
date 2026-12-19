@@ -17,6 +17,7 @@ public interface IEpsilonPreferences {
     public static final String OPTION_SPACE_INSTEAD_NL = "generatorOptionSpaceInsteadNL";
     public static final String ADDITIONAL_GENERATOR_OPTIONS = "additionalGeneratorOptions";
     public static final String EVALUATOR_GENERATOR_TYPE = "evaluatorGeneratorType";
+    public static final String EVALUATOR_GENERATOR_TYPE_AUTO_SELECTED = "auto";
 
     public String generatorExecutablePath();
     
