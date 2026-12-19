@@ -13,5 +13,5 @@ Require-Bundle: de.grammarcraft.epsilon.ui,
  org.eclipse.xtext.xbase.ui.testing,
  org.eclipse.core.runtime,
  org.eclipse.ui.workbench;resolution:=optional
-Bundle-RequiredExecutionEnvironment: JavaSE-1.8
+Bundle-RequiredExecutionEnvironment: JavaSE-11
 Export-Package: de.grammarcraft.epsilon.ui.tests;x-internal=true

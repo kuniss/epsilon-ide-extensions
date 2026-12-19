@@ -12,7 +12,7 @@
 If a Gamma comiler generator (https://github.com/linkrope/gamma)
 is installed then D code is generated which represents a full
 capable compiler corresponding to the given EAG specification.
-Requires Java8 until Java11 to run. May not run with Java17.
+Requires Java 11 or newer to run.
    </description>
 
    <copyright>
