@@ -107,12 +107,16 @@ public class EpsilonConfigurationBlock extends OptionsConfigurationBlock {
     public static final String LABEL_GENERATOR_OPTION_GENERATION_ONLY = "&Generate only, do not compile, e.g if D compiler is missing (-g)";
     public static final String LABEL_GENERATOR_OPTION_NO_OPTIMIZATION = "Disable &optimizing of variable storage in generated compiler (-o)";
     public static final String LABEL_GENERATOR_OPTION_NO_REFERENCE_COUNTING = "Disable &reference counting in generated compiler (-r)";
-    public static final String LABEL_GENERATOR_OPTION_IGNORE_TOKEN_MARKS = "&Parser ignores regular token marks at hyper-nonterminals (-p)";
+    public static final String LABEL_GENERATOR_OPTION_IGNORE_TOKEN_MARKS = "Parser &ignores regular token marks at hyper-nonterminals (-p)";
     public static final String LABEL_GENERATOR_OPTION_SPACE_INSTEAD_NL = "Generated compiler uses &space instead of newline as separator (-s)";
     public static final String LABEL_EVALUATOR_GENERATOR_TYPE = "&Evaluator generator strategy";
+    public static final String LABEL_PARSER_GENERATOR_TYPE = "&Parser generator";
 
     private static final String[] EVALUATOR_GENERATOR_TYPES = {
             "soag", "sweep", "slag", IEpsilonPreferences.EVALUATOR_GENERATOR_TYPE_AUTO_SELECTED};
+    private static final String[] PARSER_GENERATOR_TYPES = {
+            IEpsilonPreferences.PARSER_GENERATOR_TYPE_ELL, IEpsilonPreferences.PARSER_GENERATOR_TYPE_LALR};
+    private static final String[] PARSER_GENERATOR_TYPE_LABELS = {"ell", "lalr"};
 
     protected void createGeneralSectionItems(Composite composite) {
         addTextField(composite, LABEL_GENERATOR_PATH,
@@ -121,6 +125,8 @@ public class EpsilonConfigurationBlock extends OptionsConfigurationBlock {
                 getKey(IEpsilonPreferences.USE_EXTERNAL_GENERATOR_EXE), BOOLEAN_VALUES, 0);
         addComboBox(composite, LABEL_EVALUATOR_GENERATOR_TYPE, getKey(IEpsilonPreferences.EVALUATOR_GENERATOR_TYPE), 
                 0, EVALUATOR_GENERATOR_TYPES, EVALUATOR_GENERATOR_TYPES);
+        addComboBox(composite, LABEL_PARSER_GENERATOR_TYPE, getKey(IEpsilonPreferences.PARSER_GENERATOR_TYPE),
+                0, PARSER_GENERATOR_TYPES, PARSER_GENERATOR_TYPE_LABELS);
         addTextField(composite, LABEL_GENERATOR_TARGET_DIR,
                 getKey(IEpsilonPreferences.GENERATOR_TARGET_DIR), 0, 0);
         addCheckBox(composite, LABEL_GENERATOR_OPTION_CREATE_TARGET_DIR,

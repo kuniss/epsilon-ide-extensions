@@ -18,6 +18,9 @@ public interface IEpsilonPreferences {
     public static final String ADDITIONAL_GENERATOR_OPTIONS = "additionalGeneratorOptions";
     public static final String EVALUATOR_GENERATOR_TYPE = "evaluatorGeneratorType";
     public static final String EVALUATOR_GENERATOR_TYPE_AUTO_SELECTED = "auto";
+    public static final String PARSER_GENERATOR_TYPE = "parserGeneratorType";
+    public static final String PARSER_GENERATOR_TYPE_ELL = "ell";
+    public static final String PARSER_GENERATOR_TYPE_LALR = "lalr";
 
     public String generatorExecutablePath();
     
@@ -42,5 +45,7 @@ public interface IEpsilonPreferences {
     public String additionalGeneratorOptions();
     
     public String evaluatorGeneratorType();
+
+    public String parserGeneratorType();
 
 }

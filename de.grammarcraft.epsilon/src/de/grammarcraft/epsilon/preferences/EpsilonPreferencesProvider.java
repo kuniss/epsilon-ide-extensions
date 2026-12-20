@@ -22,6 +22,7 @@ import static de.grammarcraft.epsilon.preferences.IEpsilonPreferences.*;
 public class EpsilonPreferencesProvider implements IEpsilonPreferencesProvider {
     
     protected static final String DEFAULT_EVALUATOR_TYPE = EVALUATOR_GENERATOR_TYPE_AUTO_SELECTED;
+    protected static final String DEFAULT_PARSER_GENERATOR_TYPE = PARSER_GENERATOR_TYPE_ELL;
     public static String EPSILON_TARGET_DIR_DEFAULT = "./build";
     public static String EPSILON_EXE_DEFAULT = EPSILON_TARGET_DIR_DEFAULT + "/cg/gamma"; // for later when we will carrying the gamma exec
     
@@ -49,6 +50,7 @@ public class EpsilonPreferencesProvider implements IEpsilonPreferencesProvider {
         @Override public String generatorTargetDir()                { return EPSILON_TARGET_DIR_DEFAULT; }
         @Override public String additionalGeneratorOptions()        { return ""; }
         @Override public String evaluatorGeneratorType()            { return DEFAULT_EVALUATOR_TYPE; }
+        @Override public String parserGeneratorType()               { return DEFAULT_PARSER_GENERATOR_TYPE; }
         @Override public String generatorExecutablePath()           {
         	if (ResourceExtractor.isWindows())
             	return EPSILON_EXE_DEFAULT + ".exe"; 
@@ -75,6 +77,7 @@ public class EpsilonPreferencesProvider implements IEpsilonPreferencesProvider {
         storeDefault(key(OPTION_SPACE_INSTEAD_NL), defaults().optionSpaceInsteadNL());
         storeDefault(key(ADDITIONAL_GENERATOR_OPTIONS), defaults().additionalGeneratorOptions());
         storeDefault(key(EVALUATOR_GENERATOR_TYPE), defaults().evaluatorGeneratorType());        
+        storeDefault(key(PARSER_GENERATOR_TYPE), defaults().parserGeneratorType());
     }
     
     private final class PreferenceStoreBasedPreferencesAccess implements IEpsilonPreferences {
@@ -144,6 +147,11 @@ public class EpsilonPreferencesProvider implements IEpsilonPreferencesProvider {
         @Override
         public String evaluatorGeneratorType() {
             return this.preferenceStore.get(key(EVALUATOR_GENERATOR_TYPE), fallback.evaluatorGeneratorType());
+        }
+
+        @Override
+        public String parserGeneratorType() {
+            return this.preferenceStore.get(key(PARSER_GENERATOR_TYPE), fallback.parserGeneratorType());
         }
     }
 

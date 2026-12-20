@@ -20,7 +20,7 @@ jobs:
         uses: robinraju/release-downloader@v1.9
         with:
           repository: "linkrope/gamma"
-          tag: "v0.3.0"
+          tag: "v0.6.0"
           fileName: "gamma.*"
           zipBall: true
           out-file-path: "build/gamma-release-download"
@@ -31,7 +31,7 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v3
       - name: Build
-        run: ./gradlew build -PgammaReleaseVersion=v0.3.0
+        run: ./gradlew build -PgammaReleaseVersion=v0.6.0
 
       - name: Upload built VS code extensions to workflow run page
         uses: actions/upload-artifact@v4

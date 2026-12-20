@@ -185,5 +185,31 @@ class EpsilonExecutorTest {
 		]
 	}
 
+	@Test
+	def void parserGeneratorTypeDefaultsToEll() {
+		assertEquals('ell', new EpsilonPreferencesProvider().defaults().parserGeneratorType)
+	}
+
+	@Test
+	def void parserGeneratorTypeCanBeOverriddenBySysProp() {
+		System.properties.setProperty(EpsilonExecutor.SYSPROP_NAME_PARSER_GENERATOR_TYPE, 'lalr')
+		try {
+			assertEquals('lalr', epsilonExecutor.determineParserGeneratorType)
+		}
+		finally {
+			System.properties.remove(EpsilonExecutor.SYSPROP_NAME_PARSER_GENERATOR_TYPE)
+		}
+	}
+
+	@Test
+	def void ellParserAddsNoArgument() {
+		assertTrue(epsilonExecutor.parserGeneratorArguments('ell').empty)
+	}
+
+	@Test
+	def void lalrParserAddsLalrArgument() {
+		assertEquals(#['--lalr'], epsilonExecutor.parserGeneratorArguments('lalr'))
+	}
+
 
 }

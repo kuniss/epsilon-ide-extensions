@@ -74,6 +74,16 @@
                         "Let Gamma automatically select the evaluator generator strategy (no evaluator strategy flag is passed)"
                     ]
                 },
+                "eag.compilerGenerator.parserGeneratorType": {
+                    "type": "string",
+                    "default": "ell",
+                    "markdownDescription": "Selects the parser generator for Gamma. `ell` uses the LL(1) parser generator without an additional invocation parameter; `lalr` uses the LALR(1) parser generator and passes `--lalr`.\n\nChanges will be applied after restart. Alternatively, command 'Reload Window' may be executed.\n\nNote: This will only be evaluated if `#eag.runCompilerGenerator#` is enabled.",
+                    "enum": ["ell", "lalr"],
+                    "enumDescriptions": [
+                        "ELL parser generator; no parser-generator option is passed",
+                        "LALR parser generator; passes --lalr"
+                    ]
+                },
                 "eag.compilerGenerator.targetDir": {
                     "type": "string",
                     "default": "./build/",

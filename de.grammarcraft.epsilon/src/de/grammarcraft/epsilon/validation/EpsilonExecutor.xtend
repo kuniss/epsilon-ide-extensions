@@ -36,6 +36,7 @@ package class EpsilonExecutor {
 	static val SYSPROP_NAME_SKIP_EXECUTION = 'de.grammarcraft.epsilon.skipExecution'
 	static val SYSPROP_NAME_CODE_GENERATION_ONLY = 'de.grammarcraft.epsilon.codeGenerationOnly'
 	static val SYSPROP_NAME_EVALUTATOR_TYPE = 'de.grammarcraft.epsilon.evaluatorGeneratorType'
+	package static val SYSPROP_NAME_PARSER_GENERATOR_TYPE = 'de.grammarcraft.epsilon.parserGeneratorType'
 	static val SYSPROP_NAME_LOG_LEVEL = 'de.grammarcraft.epsilon.logLevel'  
 	
 	static val EPSILONCG_FINISHING_TIMEOUT_MS = 2000
@@ -51,6 +52,7 @@ package class EpsilonExecutor {
 	boolean codeGenerationOnly
 	List<String> additionalExecutionArgument
 	String evaluatorType
+	String parserGeneratorType
 	IProject project
 
 	@Inject IEpsilonPreferencesProvider preferenceProvider
@@ -83,6 +85,7 @@ package class EpsilonExecutor {
 		codeGenerationOnly = determineCodeGenerationOnlyOption()
 		additionalExecutionArgument = determineAdditionalExecutionArgument()
 		evaluatorType = determineEvaluatorType()
+		parserGeneratorType = determineParserGeneratorType()
 
 		if (!useExternalExecutable) {
 			ResourceExtractor.extractExecutableFromJarTo(epsilonExecutableFile.parentFile)
@@ -108,6 +111,7 @@ package class EpsilonExecutor {
 		    additionalExecutionArgument.forEach[builder.command.add(it)]
 		if (codeGenerationOnly) 
 			builder.command.add('-g') // works only since gamma! But we do not differentiate both.
+		builder.command.addAll(parserGeneratorArguments(parserGeneratorType))
 		builder.command.addAll(evaluatorTypeArguments(evaluatorType))
 		builder.command.add(eagSrcFile.getAbsolutePath());
 		builder.directory(epsilonTargetDir);
@@ -222,6 +226,27 @@ package class EpsilonExecutor {
 			emptyList
 		else
 			#[ '--' + evaluatorType ]
+	}
+
+	def determineParserGeneratorType() {
+		if (System.getProperty(SYSPROP_NAME_PARSER_GENERATOR_TYPE) !== null) {
+			logger.debug(String.format("system property '%s' defined, take parser generator from it", SYSPROP_NAME_PARSER_GENERATOR_TYPE))
+			System.getProperty(SYSPROP_NAME_PARSER_GENERATOR_TYPE)
+		}
+		else {
+			val result = preferenceProvider.projectPreferences(project).parserGeneratorType
+			logger.info(String.format("No system property '%s' is defined, using parser generator preference '%s'",
+				SYSPROP_NAME_PARSER_GENERATOR_TYPE, result
+			))
+			result
+		}
+	}
+
+	package def List<String> parserGeneratorArguments(String parserGeneratorType) {
+		if (IEpsilonPreferences.PARSER_GENERATOR_TYPE_LALR == parserGeneratorType)
+			#['--lalr']
+		else
+			emptyList
 	}
     
     def allConfiguredAdditionalOptions() {

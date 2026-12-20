@@ -58,6 +58,11 @@ export function activate(context: ExtensionContext) {
         env['JAVA_OPTS'] += ` -Dde.grammarcraft.epsilon.evaluatorGeneratorType="${epsilonEvaluatorType}"`
     }
 
+    let epsilonParserGeneratorType = workspace.getConfiguration().get<string>('eag.compilerGenerator.parserGeneratorType')
+    if (epsilonParserGeneratorType && epsilonParserGeneratorType !== '') {
+        env['JAVA_OPTS'] += ` -Dde.grammarcraft.epsilon.parserGeneratorType="${epsilonParserGeneratorType}"`
+    }
+
     let epsilonTargetDir = workspace.getConfiguration().get('eag.compilerGenerator.targetDir')
     if (epsilonTargetDir && epsilonTargetDir !== '') {
         env['JAVA_OPTS'] += ` -Dde.grammarcraft.epsilon.target.dir="${epsilonTargetDir}"`
