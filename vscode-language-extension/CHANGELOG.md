@@ -1,5 +1,11 @@
 # Change Log
 
+## 3.2.0
+
+- incorporated gamma executables from release https://github.com/linkrope/gamma/releases/tag/v0.6.0
+- added a parser generator chooser to select either ELL or LALR parser generator
+- added evaluator type 'auto' which will let Gamma decide which evaluator technology to use - the most simple possible one will be preferred 
+
 ## 3.1.0
 
 - incorporated gamma executables from release https://github.com/linkrope/gamma/releases/tag/v0.3.0
