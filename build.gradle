@@ -146,11 +146,11 @@ ext.gammaNativeResources = copySpec {
 }
 
 task npmInstallVsce(type: NpmTask, dependsOn: npmSetup) {
-	ext.destPath = "$rootProject.projectDir/node_modules/vsce" 
+	ext.destPath = "$rootProject.projectDir/node_modules/@vscode/vsce"
 	outputs.dir(destPath)
 	group 'Node'
-	description 'Installs the NodeJS package "Visual Studio Code Extension Manager"'
-	args = [ 'install', 'vsce' ]
+	description 'Installs the NodeJS package "@vscode/vsce"'
+	args = [ 'install' ]
 }
 
 // Configuration for vscode projects
@@ -200,7 +200,7 @@ configure(subprojects.findAll { it.name.startsWith('vscode') }) {
 	task publishToVSMarketplace(dependsOn: vscodeExtension, type: NodeTask) {
 		group = 'Publish'
 		description = 'Publishs the plugin to the VS Code Marketplace'
-	    script = file("$rootProject.projectDir/node_modules/vsce/vsce")
+	    script = file("$rootProject.projectDir/node_modules/@vscode/vsce/vsce")
 	    args = [ 'publish', "--packagePath", project.tasks.vscodeExtension.destPath, '-p', System.getenv('MSVSX_ACCESS_TOKEN') ] 
 	    execOverrides {
 	        workingDir = projectDir
