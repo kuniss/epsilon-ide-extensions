@@ -7,5 +7,5 @@
 **/*.xtextbin
 **/src-gen/
 **/xtend-gen/
-node_modules/**
+**/node_modules/**
 package-lock.json
