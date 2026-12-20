@@ -71,12 +71,13 @@ tasks.register('downloadGammaRelease') {
 		downloadDir.mkdirs()
 		def tag = gammaReleaseVersion.toString()
 		def assets = [
-//			'gamma.linux-amd64',
+			'gamma.linux-amd64',
 			'gamma.macos-arm64',
 			'gamma.windows-amd64.exe'
 		]
 
 		assets.each { asset ->
+			logger.lifecycle("Downloading Gamma asset: ${asset} for release tag '${tag}'")
 			def url = new URL("https://github.com/linkrope/gamma/releases/download/${tag}/${asset}")
 			def destination = new File(downloadDir, asset)
 			def temporaryFile = new File(downloadDir, "${asset}.part")
@@ -95,6 +96,7 @@ tasks.register('downloadGammaRelease') {
 			}
 		}
 
+		logger.lifecycle("Downloading Gamma source archive for release tag '${tag}'")
 		def sourceArchive = new URL("https://github.com/linkrope/gamma/archive/refs/tags/${tag}.zip")
 		def archiveFile = new File(downloadDir, "gamma-${tag}.zip")
 		def temporaryArchive = new File(downloadDir, "gamma-${tag}.zip.part")
