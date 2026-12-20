@@ -29,6 +29,7 @@ application {
 }
 
 shadowJar {
+	dependsOn rootProject.tasks.named('downloadGammaRelease')
 	from(project.extensions.findByType(JavaPluginExtension.class).sourceSets.main.output)
 	configurations = [project.configurations.runtimeClasspath]
 	exclude('META-INF/INDEX.LIST', 'META-INF/*.SF', 'META-INF/*.DSA', 'META-INF/*.RSA','schema/*',

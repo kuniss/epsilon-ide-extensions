@@ -18,15 +18,6 @@ jobs:
           distribution: 'temurin'
           java-version: 11
 
-      - name: Download Gamma release artifact files
-        uses: robinraju/release-downloader@v1.9
-        with:
-          repository: "linkrope/gamma"
-          tag: "v0.6.0"
-          fileName: "gamma.*"
-          zipBall: true
-          out-file-path: "build/gamma-release-download"
-
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v3
 
@@ -34,4 +25,4 @@ jobs:
         env:
           MSVSX_ACCESS_TOKEN: ${{ secrets.MSVSX_ACCESS_TOKEN }}
           OPENVSX_ACCESS_TOKEN: ${{ secrets.OPENVSX_ACCESS_TOKEN }}
-        run: ./gradlew publishToVSMarketplace publishToOpenVSXRegistry -PgammaReleaseVersion=v0.6.0
+        run: ./gradlew publishToVSMarketplace publishToOpenVSXRegistry

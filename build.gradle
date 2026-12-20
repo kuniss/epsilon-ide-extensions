@@ -58,13 +58,60 @@ configure(subprojects.findAll { it.name.startsWith('de.grammarcraft.epsilon') })
 	
 }
 
-// The following gamma binaries and runtime sources are expected to be provided
-// by the calling GH Action workflow, using the GH Action release-downloader 
-// for downloading it from a gamma repo release page into the directory
 ext.gammaReleaseDownloadDir = './build/gamma-release-download'
-// to ensure Gradle build can always be intialized
-if (!project.hasProperty('gammaReleaseVersion')) {
-	ext.gammaReleaseVersion = '0.3.0-gamma.3' // TOOO 'gamma_version_not_given'
+
+tasks.register('downloadGammaRelease') {
+	group = 'build setup'
+	description = 'Downloads the Gamma binaries and runtime sources for the selected release.'
+	inputs.property('gammaReleaseVersion', gammaReleaseVersion)
+	outputs.dir(gammaReleaseDownloadDir)
+
+	doLast {
+		def downloadDir = file(gammaReleaseDownloadDir)
+		downloadDir.mkdirs()
+		def tag = gammaReleaseVersion.toString()
+		def assets = [
+//			'gamma.linux-amd64',
+			'gamma.macos-arm64',
+			'gamma.windows-amd64.exe'
+		]
+
+		assets.each { asset ->
+			def url = new URL("https://github.com/linkrope/gamma/releases/download/${tag}/${asset}")
+			def destination = new File(downloadDir, asset)
+			def temporaryFile = new File(downloadDir, "${asset}.part")
+			def connection = url.openConnection()
+			connection.connectTimeout = 15000
+			connection.readTimeout = 60000
+			try {
+				connection.inputStream.withCloseable { input ->
+					java.nio.file.Files.copy(input, temporaryFile.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+				}
+				java.nio.file.Files.move(temporaryFile.toPath(), destination.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+			} finally {
+				if (connection instanceof HttpURLConnection) {
+					connection.disconnect()
+				}
+			}
+		}
+
+		def sourceArchive = new URL("https://github.com/linkrope/gamma/archive/refs/tags/${tag}.zip")
+		def archiveFile = new File(downloadDir, "gamma-${tag}.zip")
+		def temporaryArchive = new File(downloadDir, "gamma-${tag}.zip.part")
+		def connection = sourceArchive.openConnection()
+		connection.connectTimeout = 15000
+		connection.readTimeout = 60000
+		try {
+			connection.inputStream.withCloseable { input ->
+				java.nio.file.Files.copy(input, temporaryArchive.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+			}
+			java.nio.file.Files.move(temporaryArchive.toPath(), archiveFile.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+		} finally {
+			if (connection instanceof HttpURLConnection) {
+				connection.disconnect()
+			}
+		}
+	}
 }
 
 ext.gammaNativeResources = copySpec {
@@ -73,9 +120,9 @@ ext.gammaNativeResources = copySpec {
 		into 'native/linux'
 		rename 'gamma.linux-amd64', 'gamma'
 	}
-	from ("$gammaReleaseDownloadDir/gamma.macos-amd64") {
+	from ("$gammaReleaseDownloadDir/gamma.macos-arm64") {
 		into 'native/macos'
-		rename 'gamma.macos-amd64', 'gamma'
+		rename 'gamma.macos-arm64', 'gamma'
 	}
 	from ("$gammaReleaseDownloadDir/gamma.windows-amd64.exe") {
 		into 'native/windows'

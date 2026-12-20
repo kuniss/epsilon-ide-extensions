@@ -16,22 +16,10 @@ jobs:
           distribution: 'temurin'
           java-version: 11
           
-      - name: Download Gamma release artifact files
-        uses: robinraju/release-downloader@v1.9
-        with:
-          repository: "linkrope/gamma"
-          tag: "v0.6.0"
-          fileName: "gamma.*"
-          zipBall: true
-          out-file-path: "build/gamma-release-download"
-      - name: List downloaded Gamma release artifact files
-        run: |
-          ls -al ${{ github.workspace }}/build/gamma-release-download
-
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v3
       - name: Build
-        run: ./gradlew build -PgammaReleaseVersion=v0.6.0
+        run: ./gradlew build
 
       - name: Upload built VS code extensions to workflow run page
         uses: actions/upload-artifact@v4
